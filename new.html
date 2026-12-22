@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal - Services</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0ea5e9 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #1e293b;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+    }
+
+    .header-banner h1 {
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+    }
+
+    .header-banner p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 25px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #2563eb;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #0369a1);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #2563eb;
+      color: #2563eb;
+    }
+
+    .bottom-link {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .bottom-link button {
+      background: none;
+      border: none;
+      color: #2563eb;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      display: block;
+    }
+
+    .alert.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      display: block;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .service-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.15);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+
+    /* Level Cards */
+    .level-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .level-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .level-btn:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    /* Education Actions */
+    .action-item {
+      background: #f1f5f9;
+      border-left: 5px solid #2563eb;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .action-item:hover {
+      background: #e0f2fe;
+    }
+
+    .update-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .update-box .big-icon {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+    }
+
+    .update-box h2 {
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .update-box p {
+      color: #475569;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .top-user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: #475569;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <div class="header-banner">
+      <h1 id="headerTitle">Welcome Back</h1>
+      <p id="headerSubtitle">Login to access your services</p>
+    </div>
+
+    <div class="content">
+      <!-- Message Box -->
+      <div id="alertBox" class="alert"></div>
+
+      <!-- 1. LOGIN SCREEN -->
+      <div id="loginScreen" class="screen active">
+        <div class="form-group">
+          <label for="loginName">First Name / Username</label>
+          <input type="text" id="loginName" placeholder="Andika jina lako" />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" placeholder="Andika password yako" />
+        </div>
+        <button class="btn btn-primary" onclick="handleLogin()">Login</button>
+
+        <div class="bottom-link">
+          Huna account? <button onclick="showScreen('registerScreen')">Create Account</button>
+        </div>
+      </div>
+
+      <!-- 2. CREATE ACCOUNT SCREEN -->
+      <div id="registerScreen" class="screen">
+        <div class="form-group">
+          <label for="regFirst">First Name (Jina la kwanza)</label>
+          <input type="text" id="regFirst" placeholder="Mfano: Joshua" />
+        </div>
+        <div class="form-group">
+          <label for="regLast">Second Name (Jina la pili)</label>
+          <input type="text" id="regLast" placeholder="Mfano: Madinda" />
+        </div>
+        <div class="form-group">
+          <label for="regPass">Password</label>
+          <input type="password" id="regPass" placeholder="Tengeneza password" />
+        </div>
+        <div class="form-group">
+          <label for="regConfirm">Confirm Password</label>
+          <input type="password" id="regConfirm" placeholder="Rudia password" />
+        </div>
+        <button class="btn btn-primary" onclick="handleRegister()">Create Account</button>
+
+        <div class="bottom-link">
+          Una account tayari? <button onclick="showScreen('loginScreen')">Login hapa</button>
+        </div>
+      </div>
+
+      <!-- 3. SERVICES MENU SCREEN -->
+      <div id="servicesScreen" class="screen">
+        <div class="top-user-bar">
+          <span id="welcomeUser">Habari!</span>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+        <h2 style="font-size: 1.15rem; margin-bottom: 5px;">Choose your service</h2>
+        <p style="font-size: 0.85rem; color: #64748b;">Chagua huduma unayotaka kuendelea nayo</p>
+
+        <div class="services-grid">
+          <div class="service-card" onclick="selectService('Education')">
+            <span class="service-icon">🎓</span>
+            <h3>1. Education</h3>
+          </div>
+          <div class="service-card" onclick="selectService('Sports and Entertainment')">
+            <span class="service-icon">⚽</span>
+            <h3>2. Sports &amp; Entertainment</h3>
+          </div>
+          <div class="service-card" onclick="selectService('Surfing')">
+            <span class="service-icon">🌐</span>
+            <h3>3. Surfing</h3>
+          </div>
+          <div class="service-card" onclick="selectService('Food Service')">
+            <span class="service-icon">🍽️</span>
+            <h3>4. Food Service</h3>
+          </div>
+          <div class="service-card" onclick="selectService('Stationary')">
+            <span class="service-icon">📚</span>
+            <h3>5. Stationary</h3>
+          </div>
+          <div class="service-card" onclick="selectService('Others')">
+            <span class="service-icon">📦</span>
+            <h3>6. Others</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. IN UPDATE SCREEN -->
+      <div id="updateScreen" class="screen">
+        <div class="update-box">
+          <div class="big-icon">🚧</div>
+          <h2 id="updateServiceName">Service In Update</h2>
+          <p>Samahani, huduma hii bado ipo kwenye maboresho (<strong>In Update</strong>). Kwa sasa unaweza kutumia huduma ya <strong>Education</strong>.</p>
+          <button class="btn btn-primary" onclick="showScreen('educationLevelScreen')">Rudi Education 🎓</button>
+          <button class="btn btn-secondary" onclick="showScreen('servicesScreen')">Rudi kwenye Menu</button>
+        </div>
+      </div>
+
+      <!-- 5. EDUCATION LEVEL SCREEN -->
+      <div id="educationLevelScreen" class="screen">
+        <div class="top-user-bar">
+          <span>🎓 Education Portal</span>
+          <button class="logout-btn" style="color:#2563eb;" onclick="showScreen('servicesScreen')">← Menu</button>
+        </div>
+        <h2 style="font-size: 1.15rem; margin-bottom: 5px;">Enter your level</h2>
+        <p style="font-size: 0.85rem; color: #64748b;">Chagua kiwango chako cha elimu</p>
+
+        <div class="level-list">
+          <button class="level-btn" onclick="selectLevel('Certificate')">📜 Certificate</button>
+          <button class="level-btn" onclick="selectLevel('Diploma')">📘 Diploma</button>
+          <button class="level-btn" onclick="selectLevel('Bachelor')">🎓 Bachelor</button>
+        </div>
+      </div>
+
+      <!-- 6. EDUCATION OPTIONS SCREEN -->
+      <div id="educationOptionsScreen" class="screen">
+        <div class="top-user-bar">
+          <span id="selectedLevelLabel">Level: Bachelor</span>
+          <button class="logout-btn" style="color:#2563eb;" onclick="showScreen('educationLevelScreen')">← Badili Level</button>
+        </div>
+        <h2 style="font-size: 1.15rem; margin-bottom: 12px;">What do you want?</h2>
+
+        <div class="action-item" onclick="showActionMessage('Ask Help', 'Wasiliana na msimamizi au andika swali lako hapa (tutai-update hivi karibuni).')">
+          <span>1. Ask help</span>
+          <span>💬</span>
+        </div>
+        <div class="action-item" onclick="showActionMessage('See Test Number', 'Namba yako ya mtihani itaonekana hapa ikishaunganishwa na database.')">
+          <span>2. See test number</span>
+          <span>🔢</span>
+        </div>
+        <div class="action-item" onclick="showActionMessage('See Your Result', 'Matokeo yako ya semester yatapakiwa hapa.')">
+          <span>3. See your result</span>
+          <span>📊</span>
+        </div>
+        <div class="action-item" onclick="showActionMessage('Other Details', 'Taarifa nyingine za mwanafunzi na kozi zitaongezwa hapa.')">
+          <span>4. Other details</span>
+          <span>ℹ️</span>
+        </div>
+
+        <button class="btn btn-outline" style="margin-top: 12px;" onclick="showScreen('servicesScreen')">Rudi Services Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentUser = null;
+    let selectedLevel = "";
+
+    function showAlert(message, type = "error") {
+      const box = document.getElementById("alertBox");
+      box.textContent = message;
+      box.className = "alert " + type;
+    }
+
+    function clearAlert() {
+      const box = document.getElementById("alertBox");
+      box.className = "alert";
+      box.textContent = "";
+    }
+
+    function showScreen(screenId) {
+      clearAlert();
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+
+      const title = document.getElementById("headerTitle");
+      const subtitle = document.getElementById("headerSubtitle");
+
+      if (screenId === "loginScreen") {
+        title.textContent = "Welcome Back";
+        subtitle.textContent = "Login to access your services";
+      } else if (screenId === "registerScreen") {
+        title.textContent = "Create Account";
+        subtitle.textContent = "Jisajili kupata huduma zote";
+      } else if (screenId === "servicesScreen") {
+        title.textContent = "Services Menu";
+        subtitle.textContent = "Choose your service";
+      } else if (screenId === "updateScreen") {
+        title.textContent = "Service In Update";
+        subtitle.textContent = "Tafadhali rudi Education";
+      } else if (screenId === "educationLevelScreen") {
+        title.textContent = "Education";
+        subtitle.textContent = "Select your academic level";
+      } else if (screenId === "educationOptionsScreen") {
+        title.textContent = "Education Options";
+        subtitle.textContent = "What do you want to do?";
+      }
+    }
+
+    function handleRegister() {
+      const first = document.getElementById("regFirst").value.trim();
+      const last = document.getElementById("regLast").value.trim();
+      const pass = document.getElementById("regPass").value;
+      const confirm = document.getElementById("regConfirm").value;
+
+      if (!first || !last || !pass || !confirm) {
+        showAlert("Tafadhali jaza nafasi zote!");
+        return;
+      }
+
+      if (pass !== confirm) {
+        showAlert("Password na Confirm Password hazifanani!");
+        return;
+      }
+
+      const user = { first, last, pass };
+      localStorage.setItem("portalUser", JSON.stringify(user));
+
+      // Clear inputs
+      document.getElementById("regFirst").value = "";
+      document.getElementById("regLast").value = "";
+      document.getElementById("regPass").value = "";
+      document.getElementById("regConfirm").value = "";
+
+      showScreen("loginScreen");
+      showAlert("Account imetengenezwa! Now login.", "success");
+    }
+
+    function handleLogin() {
+      const name = document.getElementById("loginName").value.trim();
+      const pass = document.getElementById("loginPass").value;
+
+      if (!name || !pass) {
+        showAlert("Weka jina na password yako!");
+        return;
+      }
+
+      const saved = localStorage.getItem("portalUser");
+      if (!saved) {
+        showAlert("Hakuna account iliyosajiliwa bado. Bofya Create Account.");
+        return;
+      }
+
+      const user = JSON.parse(saved);
+      const fullName = (user.first + " " + user.last).toLowerCase();
+
+      if ((name.toLowerCase() === user.first.toLowerCase() || name.toLowerCase() === fullName) && pass === user.pass) {
+        currentUser = user;
+        document.getElementById("welcomeUser").textContent = "Habari, " + user.first + " " + user.last + "!";
+        document.getElementById("loginName").value = "";
+        document.getElementById("loginPass").value = "";
+        showScreen("servicesScreen");
+      } else {
+        showAlert("Jina au password sio sahihi!");
+      }
+    }
+
+    function selectService(serviceName) {
+      if (serviceName === "Education") {
+        showScreen("educationLevelScreen");
+      } else {
+        document.getElementById("updateServiceName").textContent = serviceName + " - In Update";
+        showScreen("updateScreen");
+      }
+    }
+
+    function selectLevel(level) {
+      selectedLevel = level;
+      document.getElementById("selectedLevelLabel").textContent = "Level: " + level;
+      showScreen("educationOptionsScreen");
+    }
+
+    function showActionMessage(title, msg) {
+      showAlert(title + " (" + selectedLevel + "): " + msg, "success");
+    }
+
+    function logout() {
+      currentUser = null;
+      showScreen("loginScreen");
+    }
+  </script>
+
+</body>
+</html>
